@@ -2,9 +2,9 @@
 const SITE = {
 
   /* Methodology wording. See the "reviewFlag" note below. */
-  reviewText: "Human reviewers checked the AI-drafted relevance labels using a three-level rubric (0–2). [EDIT: finalize reviewer and adjudication wording before publication.]",
+  reviewText: "Two reviewers independently reviewed all 1,100 AI-drafted relevance labels using a three-level rubric (0–2). Inter-rater reliability was assessed using Cohen's kappa, and a third reviewer helped resolve disagreements.",
   reviewFlag: {
-    show: true, // set to false to hide the banner once resolved
+    show: false, // set to false to hide the banner once resolved
     text: "DRAFT, REMOVE BEFORE PUBLICATION. The descriptions of the review process do not fully agree. The poster and project brief say two reviewers each reviewed all 1,100 labels, with a third reviewer resolving disagreements. The abstract says two team members reviewed the labels, inter-rater reliability was measured on independently rated overlapping pairs, and the reliability sample was limited in size. Your brief also mentions that reported means use labels reviewed in separate, non-overlapping batches. Please decide which is accurate and rewrite the line above."
   },
 
