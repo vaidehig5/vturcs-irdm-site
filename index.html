@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword vs. Semantic Retrieval for Research Opportunity Matching | VTURCS</title>
+<meta name="description" content="VTURCS research comparing BM25, semantic, and hybrid retrieval for matching undergraduates to Virginia Tech research opportunities.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#home">VTURCS <span>Research</span></a>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="links">Menu</button>
+    <nav id="links" class="links" aria-label="Main">
+      <a href="#overview">Overview</a><a href="#methods">Methods</a><a href="#results">Results</a>
+      <a href="#benchmark">Benchmark</a><a href="#limits">Limitations</a><a href="#progress">Progress</a>
+      <a href="#resources">Resources</a><a href="#team">Team</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section id="home" class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Virginia Tech Undergraduate Research in Computer Science</p>
+    <h1>Evaluating Keyword-Based vs. Semantic Retrieval for Undergraduate Research Opportunity Matching</h1>
+    <p class="lead">Students describe their interests in everyday words; research listings use specialized terms. We compare keyword (BM25), semantic, and hybrid search to see which best connects students with relevant Virginia Tech opportunities.</p>
+    <p class="authors">John Surles · Vaidehi Gupta · Sai Lalit Chandra Kakumani · Sandilya Kavuru</p>
+    <div class="btns">
+      <a class="btn primary" href="#overview">Explore Our Research</a>
+      <a class="btn" href="https://github.com/VTURCS/IRDM" target="_blank" rel="noopener">View GitHub Repository</a>
+      <a class="btn" id="paperBtn" href="#resources">Read Research Paper</a>
+    </div>
+  </div>
+</section>
+
+<section id="overview" class="sec">
+  <div class="wrap">
+    <h2>Research Overview</h2>
+    <p class="intro">How do keyword search (BM25), semantic search (MiniLM), and hybrid search compare when matching short, vague undergraduate student profiles to Virginia Tech research opportunities?</p>
+    <div class="grid3">
+      <article class="card"><h3>The problem</h3><p>Students write short, everyday descriptions such as “I like helping people with technology.” Research listings use specialized vocabulary. This vocabulary gap can cause relevant opportunities to be missed.</p></article>
+      <article class="card"><h3>Why keyword search may fail</h3><p>Keyword methods like BM25 match words. If a student and a listing describe the same idea with different words, there may be little or no overlap to match on.</p></article>
+      <article class="card"><h3>Why semantic search may help</h3><p>Semantic retrieval compares meaning rather than only exact words, so related phrasing can still be matched. A fixed hybrid is included as an additional comparison.</p></article>
+    </div>
+    <figure class="gap" aria-label="Illustration of vocabulary mismatch">
+      <div class="gap-box"><small>Student writes</small><strong>“I like helping people with technology”</strong></div>
+      <div class="gap-mid" aria-hidden="true"><span>no shared words?</span></div>
+      <div class="gap-box alt"><small>Listing uses</small><strong>Specialized research terminology</strong></div>
+      <figcaption>Simplified illustration of the vocabulary gap; not an actual example from our dataset.</figcaption>
+    </figure>
+    <h3>Objectives</h3>
+    <ul class="ticks">
+      <li>Compare keyword, semantic, and hybrid retrieval for undergraduate research opportunity matching.</li>
+      <li>Evaluate ranking relevance with common datasets, relevance labels, and top-five metrics.</li>
+      <li>Analyze vocabulary mismatch, hybrid weighting, and ranking failures to identify strengths and limitations.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="methods" class="sec alt">
+  <div class="wrap">
+    <h2>Methodology</h2>
+    <p class="intro">All three methods searched identical opportunity texts and each returned five results per student profile.</p>
+    <div class="grid3">
+      <article class="card"><span class="tag gray">Keyword</span><h3>BM25</h3><p>Matches words between student queries and opportunity descriptions.</p></article>
+      <article class="card"><span class="tag teal">Semantic</span><h3>all-MiniLM-L6-v2</h3><p>Uses an embedding model to compare meaning rather than only exact word matches.</p></article>
+      <article class="card"><span class="tag tan">Hybrid</span><h3>60% / 40%</h3><p>Combines keyword and semantic scores. Fixed configuration: 60% keyword, 40% semantic.</p></article>
+    </div>
+    <h3>Primary dataset</h3>
+    <div class="stats">
+      <div><b>44</b><span>Real Virginia Tech research opportunities</span></div>
+      <div><b>25</b><span>Synthetic student profiles</span></div>
+      <div><b>1,100</b><span>AI-drafted relevance labels (profile–opportunity pairs)</span></div>
+      <div><b>0–2</b><span>Three-level relevance rubric</span></div>
+    </div>
+    <h3>Evaluation process</h3>
+    <ul class="ticks">
+      <li>Primary results cover <strong>24</strong> profiles with at least one relevant opportunity; one profile with no relevant opportunities was excluded.</li>
+      <li>Metrics are nDCG@5, Precision@5, and Recall@5, averaged across evaluable profiles.</li>
+      <li id="reviewText"></li>
+    </ul>
+    <div id="reviewFlag" class="flag" role="note" hidden></div>
+  </div>
+</section>
+
+<section id="results" class="sec">
+  <div class="wrap">
+    <h2>Results</h2>
+    <p class="intro">Primary dataset · mean scores across 24 evaluable synthetic profiles · top five results · higher is better (0–1).</p>
+    <div class="callout"><strong>Key finding:</strong> Semantic retrieval achieved the highest mean scores on all three metrics in the evaluated primary dataset.</div>
+    <div class="legend" aria-hidden="true"><span class="k kw"></span>BM25 <span class="k se"></span>Semantic <span class="k hy"></span>Hybrid</div>
+    <div id="chart" class="chart" role="img" aria-label="Grouped bar chart of nDCG@5, Precision@5 and Recall@5 for BM25, Semantic and Hybrid retrieval. Values are in the table below."></div>
+    <div class="tablewrap"><table id="resultsTable"></table></div>
+    <div class="grid3">
+      <article class="card"><h3>nDCG@5</h3><p>Ranking quality of the top five results. Relevant listings placed higher score better.</p></article>
+      <article class="card"><h3>Precision@5</h3><p>The proportion of the top five results that are relevant.</p></article>
+      <article class="card"><h3>Recall@5</h3><p>The proportion of a profile’s relevant opportunities that were retrieved in the top five.</p></article>
+    </div>
+    <p class="note">The fixed hybrid (60% keyword / 40% semantic) improved on BM25 but did not exceed semantic retrieval. Scores measure agreement with relevance labels, not student satisfaction, eligibility, or research placements.</p>
+  </div>
+</section>
+
+<section id="benchmark" class="sec alt">
+  <div class="wrap">
+    <h2>Additional Benchmark <span class="tag warn">Exploratory</span></h2>
+    <p class="intro">A separate benchmark of <strong>30 research listings</strong> and <strong>24 synthetic profiles</strong> (22 evaluable). Reported separately; not combined with the primary results.</p>
+    <div class="flag" role="note"><strong>Please read:</strong> this benchmark was used during development, including hybrid-weight tuning. It is an exploratory comparison, not an independent final test set.</div>
+    <div id="benchChart" class="hbars"></div>
+    <p class="note">The ranking of methods matched the primary dataset (semantic, then hybrid, then BM25). A small prototype sweep suggested lighter keyword weighting can help, but the best hybrid weight for this dataset remains unestablished.</p>
+  </div>
+</section>
+
+<section id="limits" class="sec">
+  <div class="wrap">
+    <h2>Limitations and Conclusion</h2>
+    <div class="two">
+      <div><h3>Limitations</h3>
+        <ul class="ticks">
+          <li>Synthetic profiles may differ from real student interests.</li>
+          <li>Only 44 opportunities were evaluated in the primary dataset.</li>
+          <li>Relevance judgments may involve subjectivity.</li>
+          <li>No student satisfaction or research placement outcomes were measured.</li>
+          <li>The results do not establish universal superiority of semantic retrieval.</li>
+        </ul></div>
+      <div><h3>Conclusion</h3>
+        <blockquote>Semantic retrieval is a promising baseline within the evaluated datasets and configurations, but additional evaluation is needed.</blockquote></div>
+    </div>
+  </div>
+</section>
+
+<section id="progress" class="sec alt">
+  <div class="wrap">
+    <h2>Weekly Research Progress</h2>
+    <p class="intro">Deliverables, newest first.</p>
+    <ol id="timeline" class="timeline"></ol>
+  </div>
+</section>
+
+<section id="resources" class="sec">
+  <div class="wrap">
+    <h2>Research Resources</h2>
+    <div id="resourceGrid" class="grid3"></div>
+  </div>
+</section>
+
+<section id="team" class="sec alt">
+  <div class="wrap">
+    <h2>Research Team</h2>
+    <div id="teamGrid" class="grid4"></div>
+    <div id="mentor" class="mentor"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Virginia Tech Undergraduate Research in Computer Science (VTURCS)</strong></p>
+    <p>Evaluating Keyword-Based vs. Semantic Retrieval for Undergraduate Research Opportunity Matching</p>
+    <p><a href="https://github.com/VTURCS/IRDM" target="_blank" rel="noopener">github.com/VTURCS/IRDM</a> · <a href="#home">Back to top</a></p>
+    <p class="small">Synthetic student profiles were used; no real students are represented. We thank Dr. Onyeka Emebo and the VTURCS Lab for their guidance and support.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
