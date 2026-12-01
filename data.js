@@ -35,7 +35,7 @@ const SITE = {
     { week: 4, title: "Week 4", description: "", date: "", pdf: "https://docs.google.com/document/d/114BbD3QC8Ym8mRVpkLcoXhOqyxdzrhSKon7jKy_SW7w/edit?usp=drivesdk" },
     { week: 3, title: "Week 3", description: "", date: "", pdf: "https://docs.google.com/document/d/18ZNCcIHaFNFJzY2fiw59ac2YY_WzidD9rteShMH33OA/edit?usp=sharing" },
     { week: 2, title: "Week 2", description: "", date: "", pdf: "https://docs.google.com/document/d/1mEdm9LGzxnjRZSJipZW1KtIBuw11tQJSSsgs0z8rh-M/edit?usp=sharing" },
-    { week: 1, title: "Week 1 deliverable", description: "", date: "", pdf: "https://docs.google.com/presentation/d/1YgjtSiwEow1-OY89napFoxyH4cW3BmEKPD1HMoEUfRE/edit?usp=sharing" }
+    { week: 1, title: "Week 1", description: "", date: "", pdf: "https://docs.google.com/presentation/d/1YgjtSiwEow1-OY89napFoxyH4cW3BmEKPD1HMoEUfRE/edit?usp=sharing" }
   ],
 
   /* RESOURCES: url "" = shown as a disabled placeholder. */
