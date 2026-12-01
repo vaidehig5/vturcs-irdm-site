@@ -31,7 +31,7 @@ const SITE = {
   ],
 
   /* RESOURCES: url "" = shown as a disabled placeholder. */
-  paperUrl: "",
+  paperUrl: "files/Evaluating Keyword-Based vs. Semantic Retrieval 1.pdf",
   resources: [
     { title: "Research Paper", description: "Full paper (PDF).", url: "files/Evaluating Keyword-Based vs. Semantic Retrieval 1.pdf", label: "Open PDF" },
     { title: "Research Poster", description: "Symposium poster (PDF).", url: "", label: "Open PDF" },
