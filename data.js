@@ -27,7 +27,7 @@ const SITE = {
      pdf: put the path, e.g. "files/week-03.pdf". Leave "" to show "Coming soon". */
   deliverables: [
     { week: 2, title: "PLACEHOLDER: Week 2 deliverable title", description: "Replace with a short description.", date: "", pdf: "" },
-    { week: 1, title: "PLACEHOLDER: Week 1 deliverable title", description: "Replace with a short description.", date: "", pdf: "" }
+    { week: 1, title: "Week 1 deliverable", description: "", date: "", pdf: "https://docs.google.com/presentation/d/1YgjtSiwEow1-OY89napFoxyH4cW3BmEKPD1HMoEUfRE/edit?usp=sharing" }
   ],
 
   /* RESOURCES: url "" = shown as a disabled placeholder. */
