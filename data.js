@@ -33,7 +33,7 @@ const SITE = {
   /* RESOURCES: url "" = shown as a disabled placeholder. */
   paperUrl: "",
   resources: [
-    { title: "Research Paper", description: "Full paper (PDF).", url: "", label: "Open PDF" },
+    { title: "Research Paper", description: "Full paper (PDF).", url: "files/Evaluating Keyword-Based vs. Semantic Retrieval 1.pdf", label: "Open PDF" },
     { title: "Research Poster", description: "Symposium poster (PDF).", url: "", label: "Open PDF" },
     { title: "GitHub Repository", description: "Code and datasets.", url: "https://github.com/VTURCS/IRDM", label: "View on GitHub" },
     { title: "Weekly Deliverables", description: "Progress reports by week.", url: "#progress", label: "Jump to timeline" },
