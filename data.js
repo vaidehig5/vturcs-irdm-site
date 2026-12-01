@@ -26,7 +26,10 @@ const SITE = {
      the page sorts by week number, newest first.
      pdf: put the path, e.g. "files/week-03.pdf". Leave "" to show "Coming soon". */
   deliverables: [
-    { week: 7, title: "Week 7", description: "", date: "", pdf: "" },
+    { week: 10, title: "Week 10", description: "", date: "", pdf: "https://drive.google.com/drive/folders/1xjvekoS5seI3C7QQslSuOqRQdn7OOQ64?usp=sharing" },
+    { week: 9, title: "Week 9", description: "", date: "", pdf: "https://docs.google.com/document/d/1rI9Xdg_61GEk_DdAgkR9xm05RAWAXuJTFfmB7bma1ZU/edit?usp=drivesdk" },
+    { week: 8, title: "Week 8", description: "", date: "", pdf: "https://virginiatech-my.sharepoint.com/:b:/g/personal/surlesjohn_vt_edu/IQC0vki8l1ytTqz0swscTYytAWKCRn9RHA3qvVYDMqVKj4Q?e=3NmNks" },
+    { week: 7, title: "Week 7", description: "", date: "", pdf: "https://docs.google.com/document/d/1rQFFlAZ0wevfrx7x8oMdoDQs0SfeyspAV_Xn9i2EuEI/edit?tab=t.0#heading=h.1is72wjrf6vf" },
     { week: 6, title: "Week 6", description: "", date: "", pdf: "https://docs.google.com/document/d/148cEtdkrwmQw_zkjDQB-YlmtquTK71AH2zx_DewsBCk/edit?usp=drivesdk" },
     { week: 5, title: "Week 5", description: "", date: "", pdf: "https://drive.google.com/drive/folders/13MdnnJ-u0ySEwkVQGexJtu2s0ntXr6YQ?usp=sharing" },
     { week: 4, title: "Week 4", description: "", date: "", pdf: "https://docs.google.com/document/d/114BbD3QC8Ym8mRVpkLcoXhOqyxdzrhSKon7jKy_SW7w/edit?usp=drivesdk" },
